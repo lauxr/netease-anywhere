@@ -1,0 +1,96 @@
+{
+    "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+    "files": {
+        "includes": [
+            "src/**",
+            "tests/**",
+            "scripts/**",
+            "module.config.ts",
+            "vitest.config.ts",
+            "tsconfig.json",
+            "package.json",
+            "biome.json"
+        ]
+    },
+    "formatter": {
+        "enabled": true,
+        "indentStyle": "space",
+        "indentWidth": 4,
+        "lineWidth": 100
+    },
+    "linter": {
+        "enabled": true,
+        "rules": {
+            "recommended": true,
+            "suspicious": {
+                "noExplicitAny": "off",
+                "noEmptyBlockStatements": "off",
+                "noImplicitAnyLet": "off",
+                "noControlCharactersInRegex": "off",
+                "noAssignInExpressions": "off",
+                "useIterableCallbackReturn": "off"
+            },
+            "a11y": {
+                "useButtonType": "off",
+                "noSvgWithoutTitle": "off",
+                "useValidAnchor": "off"
+            },
+            "correctness": {
+                "noUnusedVariables": "off",
+                "noUnusedFunctionParameters": "off"
+            },
+            "style": {
+                "noNonNullAssertion": "off"
+            }
+        }
+    },
+    "overrides": [
+        {
+            "includes": ["src/engine/core/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["**/services/**", "**/channels/**"],
+                                        "message": "core must not import services or channels"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "includes": ["src/engine/channels/**"],
+            "linter": {
+                "rules": {
+                    "style": {
+                        "noRestrictedImports": {
+                            "level": "error",
+                            "options": {
+                                "patterns": [
+                                    {
+                                        "group": ["**/services/**"],
+                                        "message": "channels must not import services"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "javascript": {
+        "formatter": {
+            "quoteStyle": "double",
+            "trailingCommas": "all",
+            "semicolons": "always"
+        }
+    }
+}

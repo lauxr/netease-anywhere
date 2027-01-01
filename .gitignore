@@ -1,0 +1,63 @@
+# Node / OS noise
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build by-products (modules/NetEaseAnywhere.amod itself is committed on purpose)
+modules/.NetEaseAnywhere.amod.lock
+*.amod.tmp
+*.tmp
+*.bak
+*.orig
+*.rej
+*.log
+
+# Secrets and credentials -- never commit these. Channel credentials are
+# stored on-device in Anywhere.store; they must not enter this repo.
+# Patterns are scoped to credential-shaped filenames so legitimate source
+# files (e.g. a future src/token-refresh.js) are not silently ignored.
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.mobileprovision
+id_rsa*
+id_ed25519*
+credentials*.json
+credentials*.txt
+*secret*.json
+*secret*.txt
+*secret*.yaml
+*secret*.yml
+*token*.json
+*token*.txt
+*.cookie
+cookies.txt
+
+# Packet captures and HAR exports (contain live session credentials)
+*.har
+*.pcap
+*.pcapng
+*.cap
+captures/
+
+# Local account/state dumps and panel exports (repo root only, so test
+# fixtures with similar names elsewhere stay visible)
+/*state*.json
+/*account*.json
+/*backup*.json
+
+# Vitest browser failure screenshots
+tests/panel/__screenshots__/

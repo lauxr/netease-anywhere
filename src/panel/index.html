@@ -1,0 +1,144 @@
+<!-- Copyright (C) 2026 lauxr and contributors; SPDX-License-Identifier: GPL-3.0-only -->
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+        <meta name="referrer" content="no-referrer" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'unsafe-inline' https://captcha-sec.heytapmobi.com; style-src 'unsafe-inline'; img-src data: https://heytap.com https://*.heytap.com https://heytapmobi.com https://*.heytapmobi.com; connect-src 'self' https://captcha-sec.heytapmobi.com; frame-src https:; font-src data: https://captcha-sec.heytapmobi.com; base-uri 'none'; form-action 'none'; object-src 'none'"
+        />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme:light)" />
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)" />
+        <title>网易游戏多渠道登录</title>
+        <style>
+            /*__PANEL_STYLES_PLACEHOLDER__*/
+        </style>
+    </head>
+    <body>
+        <header class="top">
+            <div class="top-in">
+                <div class="brand">
+                    <div class="logo">网</div>
+                    <div class="brand-txt">
+                        <h1>网易游戏多渠道登录</h1>
+                        <span id="metaLine">Anywhere · 加载中…</span>
+                    </div>
+                </div>
+                <button class="icon-btn" id="themeBtn" aria-label="切换主题"></button>
+                <button class="icon-btn" id="refreshBtn" aria-label="刷新状态" title="刷新状态">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                        <polyline points="21 3 21 9 15 9" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="alert" id="alertBox" role="alert" aria-live="polite"></div>
+            <div class="games" id="gamesBar">
+                <div class="skel" style="width: 92px; height: 36px; border-radius: 999px"></div>
+                <div class="skel" style="width: 104px; height: 36px; border-radius: 999px"></div>
+                <div class="skel" style="width: 92px; height: 36px; border-radius: 999px"></div>
+            </div>
+
+            <section class="hero" id="hero">
+                <div class="hero-glow" id="heroGlow"></div>
+                <div class="hero-top">
+                    <div class="hero-id">
+                        <div class="hero-ico" id="heroIco" style="background: #007aff">网</div>
+                        <div class="hero-meta">
+                            <div class="hero-kicker" id="heroGame">—</div>
+                            <div class="hero-title" id="heroMode">加载中…</div>
+                            <p class="hero-sub" id="heroSub">正在读取账号信息</p>
+                        </div>
+                    </div>
+                    <span class="pill mut" id="heroPill"><i></i>读取中</span>
+                </div>
+                <div class="hero-act" id="heroAct">
+                    <a class="hbtn pri" id="openGame" href="#" style="display: none">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                        </svg>
+                        打开游戏
+                    </a>
+                    <button class="hbtn sec" id="heroManage" style="display: none">管理账号</button>
+                    <button class="hbtn sec" id="heroVerify" style="display: none">
+                        检查登录状态
+                    </button>
+                </div>
+            </section>
+
+            <div class="sec-hd">
+                <h2>官方服务器</h2>
+                <span>不用登录，点一下就切换</span>
+            </div>
+            <div class="off-grid" id="officialGrid"></div>
+
+            <div class="sec-hd">
+                <h2>第三方安卓渠道</h2>
+                <span id="chCount">点击卡片管理或登录</span>
+            </div>
+            <div class="ch-grid" id="channelGrid"></div>
+
+            <div class="sec-hd"><h2>通用设置</h2></div>
+            <section class="card">
+                <div class="pref">
+                    <div>
+                        <b>记住扫码账号</b>
+                        <p>扫码登录过一次，下次不用再扫</p>
+                    </div>
+                    <button
+                        class="sw"
+                        id="rememberSw"
+                        role="switch"
+                        aria-checked="false"
+                        aria-label="记住扫码账号"
+                    ></button>
+                </div>
+                <div class="divider"></div>
+                <div class="pref">
+                    <div>
+                        <b>备份登录数据</b>
+                        <p>删模块会清全部凭证（账号会丢失），换手机前也请先导出。</p>
+                    </div>
+                    <div class="bk-btns">
+                        <button class="bk-btn" id="backupExportBtn">导出备份</button>
+                        <button class="bk-btn" id="backupImportBtn">导入备份</button>
+                    </div>
+                </div>
+                <div class="bk-box" id="backupBox"></div>
+                <div class="divider"></div>
+                <div class="pref">
+                    <div>
+                        <b>清除全部登录数据</b>
+                        <p>删除后无法恢复</p>
+                    </div>
+                    <button class="danger-btn" id="resetBtn">清除</button>
+                </div>
+            </section>
+
+            <footer class="foot">
+                切换游戏或渠道后，若游戏已在后台运行请先<b>划掉重开</b>。<br />
+                协议实现参考
+                <a href="https://github.com/Naptila/netease-android" target="_blank" rel="noopener"
+                    >Naptila/netease-android</a
+                >（GPL-3.0-only）· 运行于 Anywhere MITM
+            </footer>
+        </main>
+
+        <div class="mask" id="mask" role="dialog" aria-modal="true" aria-label="渠道账号管理">
+            <div class="sheet" id="sheet" tabindex="-1"></div>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <script>
+            /*__PANEL_SCRIPT_PLACEHOLDER__*/
+        </script>
+    </body>
+</html>
